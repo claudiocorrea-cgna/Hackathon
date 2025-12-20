@@ -1,0 +1,35 @@
+# ───────────────
+# Core backend
+# ───────────────
+Django>=5.0
+channels>=4.0
+daphne>=4.0
+
+# ───────────────
+# Computer Vision
+# ───────────────
+opencv-python>=4.9
+numpy>=1.26
+
+# ───────────────
+# YOLO / IA
+# ───────────────
+ultralytics>=8.2
+torch>=2.1
+torchvision>=0.16
+
+# ───────────────
+# Networking / APIs
+# ───────────────
+requests>=2.32
+
+# ───────────────
+# Streaming / pruebas locales
+# (usado en stream.py)
+# ───────────────
+Flask>=3.0
+
+# ───────────────
+# Utils
+# ───────────────
+python-dotenv>=1.0
