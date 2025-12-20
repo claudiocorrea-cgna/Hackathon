@@ -128,11 +128,8 @@ ASGI_APPLICATION = "helmetguard.asgi.application"
 
 CHANNEL_LAYERS = {
     "default": {
-        "BACKEND": "channels_redis.core.RedisChannelLayer",
-        "CONFIG": {
-            "hosts": [("127.0.0.1", 6379)],
-        },
-    },
+        "BACKEND": "channels.layers.InMemoryChannelLayer",
+    }
 }
 CSRF_TRUSTED_ORIGINS = [
     "http://161.97.74.64",
