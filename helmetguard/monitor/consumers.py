@@ -44,6 +44,7 @@ class CameraConsumer(AsyncWebsocketConsumer):
 
         frame = cv2.resize(frame, (640, 360))
         detections = detect_objects(frame)
+        print("DETECTIONS:", detections)
 
         persons = []
         helmets = []
