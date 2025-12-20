@@ -129,8 +129,8 @@ navigator.mediaDevices.getUserMedia({
 });
 
 // WebSocket
-const ws = new WebSocket("ws://127.0.0.1:8000/ws/camera/");
-
+//const ws = new WebSocket("ws://127.0.0.1:8000/ws/camera/");
+const ws = new WebSocket("wss://hackathon-z9rx.onrender.com/");
 ws.onopen = () => {
   statusEl.textContent = "🟢 Conectado";
   statusEl.className = "connected";
