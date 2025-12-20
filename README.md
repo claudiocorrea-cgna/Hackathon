@@ -26,14 +26,14 @@ Sistema de **detección automática de uso de casco en tiempo real**, utilizando
 
 ## 🧩 Arquitectura
 
-[ Cámara local (Browser) ]
-            ↓
-WebSocket (WS)
-            ↓
-[ Django + Channels + YOLO ]
-            ↓
-Resultados en tiempo real
-            ↓
+[ Cámara local (Browser) ] >
+            
+WebSocket (WS) >
+            
+[ Django + Channels + YOLO ] >
+            
+Resultados en tiempo real >
+            
 [ Alertas Telegram + Snapshot ]
 
 
