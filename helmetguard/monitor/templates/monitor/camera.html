@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>HelmetGuard</title>
+
+<style>
+body {
+  background: #f4f6f8;
+  text-align: center;
+  font-family: Arial;
+}
+
+#container {
+  position: relative;
+  width: 640px;
+  height: 360px;
+  margin: auto;
+  background: black;
+}
+
+video, canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 640px;
+  height: 360px;
+}
+
+#status {
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+#counters {
+  margin-top: 6px;
+  font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🛡️ HelmetGuard – Cámara + WebSocket</h2>
+
+<div id="container">
+  <video id="video" autoplay playsinline></video>
+  <canvas id="canvas"></canvas>
+</div>
+
+<div id="status">🔴 Desconectado</div>
+<div id="counters">👷 Personas: 0 | 🪖 Con casco: 0 | 🚨 Sin casco: 0</div>
+
+<script>
+const video = document.getElementById("video");
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = 640;
+canvas.height = 360;
+
+navigator.mediaDevices.getUserMedia({
+  video: { width: 640, height: 360 }
+}).then(stream => video.srcObject = stream);
+
+const ws = new WebSocket("ws://127.0.0.1:8000/ws/camera/");
+
+ws.onopen = () => {
+  document.getElementById("status").innerText = "🟢 Conectado";
+};
+
+ws.onmessage = (e) => {
+  const data = JSON.parse(e.data);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  if (!data.detections) return;
+
+  data.detections.forEach(p => {
+    const [x1, y1, x2, y2] = p.bbox;
+
+    ctx.strokeStyle = p.helmet ? "lime" : "red";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
+
+    ctx.fillStyle = ctx.strokeStyle;
+    ctx.font = "14px Arial";
+    ctx.fillText(
+      p.helmet
+        ? `🪖 CASCO OK (${p.confidence})`
+        : `🚨 SIN CASCO`,
+      x1,
+      y1 - 6
+    );
+  });
+
+  document.getElementById("counters").innerText =
+    `👷 Personas: ${data.count_person} | 🪖 Con casco: ${data.count_helmet} | 🚨 Sin casco: ${data.count_no_helmet}`;
+};
+
+setInterval(() => {
+  if (ws.readyState !== 1) return;
+
+  const temp = document.createElement("canvas");
+  temp.width = 640;
+  temp.height = 360;
+  temp.getContext("2d").drawImage(video, 0, 0, 640, 360);
+
+  ws.send(JSON.stringify({
+    img: temp.toDataURL("image/jpeg", 0.6)
+  }));
+}, 500);
+</script>
+
+</body>
+</html>

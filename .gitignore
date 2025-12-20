@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual env
+venv/
+.env
+
+# Django
+db.sqlite3
+staticfiles/
+
+# YOLO / ML
+*.pt
+*.onnx
+datasets/
+runs/
+
+# Alerts
+alerts/
+
+# OS
+.DS_Store
+
