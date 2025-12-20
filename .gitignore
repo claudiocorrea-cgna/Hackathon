@@ -13,7 +13,6 @@ db.sqlite3
 staticfiles/
 
 # YOLO / ML
-*.pt
 *.onnx
 datasets/
 runs/
