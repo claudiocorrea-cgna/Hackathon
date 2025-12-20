@@ -61,4 +61,25 @@ Sistema de **detección automática de uso de casco en tiempo real**, utilizando
 ```bash
 git clone https://github.com/tu-usuario/bob-safe-helmetguard.git
 cd bob-safe-helmetguard
+```
+
+La versión desplegada públicamente en Render tiene limitaciones importantes que afectan el funcionamiento completo del sistema de detección en tiempo real.
+
+🚫 Limitaciones técnicas
+
+Render ofrece recursos de cómputo muy limitados en su plan gratuito.
+
+El modelo YOLO (Ultralytics + PyTorch) requiere:
+
+CPU potente o GPU
+
+Memoria suficiente para inferencia en tiempo real
+
+En Render:
+
+No hay acceso a GPU
+
+La CPU es insuficiente para inferencia continua por WebSocket
+
+
 
